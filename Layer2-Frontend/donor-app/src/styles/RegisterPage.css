@@ -1,0 +1,449 @@
+/* ── RegisterPage.css ───────────────────────────────────────── */
+
+.register-page {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) 1.5rem;
+  position: relative;
+  font-family: var(--font-sans);
+}
+
+/* ── Back button ───────────────────────────────────────────── */
+.back-link {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+
+.back-link:hover {
+  background: var(--surface-sunk);
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.register-main {
+  width: 100%;
+  max-width: 440px;
+}
+
+.register-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 3rem 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+
+/* ── Role icon ─────────────────────────────────────────────── */
+.register-icon-circle {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.register-icon-circle.donor {
+  background: var(--donor-pale);
+}
+
+.register-icon-circle.org {
+  background: var(--primary-pale);
+}
+
+.register-icon-circle .material-symbols-outlined {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+/* ── Text ──────────────────────────────────────────────────── */
+.register-brand {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.register-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.register-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0 0 0.5rem;
+}
+
+/* ── Mode tabs (org only) ──────────────────────────────────── */
+.register-mode-tabs {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--surface-muted);
+  padding: 0.25rem;
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+.mode-tab {
+  flex: 1;
+  padding: 0.55rem 0.5rem;
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.mode-tab.active {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ── Generated code display ────────────────────────────────── */
+.code-display-box {
+  width: 100%;
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius);
+  text-align: center;
+  user-select: all;
+  cursor: text;
+}
+
+.code-display-box.donor {
+  background: var(--donor-pale);
+  border: 2px dashed var(--donor);
+}
+
+.code-display-box.org {
+  background: var(--primary-pale);
+  border: 2px dashed var(--primary);
+}
+
+.code-display-text {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+}
+
+/* ── Code action buttons ───────────────────────────────────── */
+.code-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.btn-copy,
+.btn-regenerate {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  border: none;
+}
+
+.btn-copy {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-regenerate {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-copy:hover,
+.btn-regenerate:hover {
+  filter: brightness(0.92);
+}
+
+.btn-copy:active,
+.btn-regenerate:active {
+  transform: scale(0.97);
+}
+
+/* ── Existing code input ───────────────────────────────────── */
+.org-code-input {
+  width: 100%;
+  background: var(--surface-sunk);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--text-primary);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  box-sizing: border-box;
+}
+
+.org-code-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+
+.org-code-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ── Error ─────────────────────────────────────────────────── */
+.error-message {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--critical-bg);
+  border-radius: var(--radius-sm);
+  color: var(--critical-text);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ── Continue button ───────────────────────────────────────── */
+.submit-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn:hover:not(:disabled) {
+  filter: brightness(0.9);
+  box-shadow: var(--shadow-lg);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Privacy note ──────────────────────────────────────────── */
+.privacy-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Registration form (Step 1) ────────────────────────────── */
+.register-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: left;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field-label .required {
+  color: var(--critical);
+  margin-left: 0.15rem;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--surface-sunk);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  box-sizing: border-box;
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ── Select ────────────────────────────────────────────────── */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.field-select {
+  width: 100%;
+  background: var(--surface-sunk);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 2.5rem 0.85rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  appearance: none;
+  cursor: pointer;
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  box-sizing: border-box;
+}
+
+.field-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+/* ── Field hint ────────────────────────────────────────────── */
+.field-hint {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* ── Sign-in / New-user divider ────────────────────────────── */
+.register-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.register-divider::before,
+.register-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── "New user? Register here" outlined button ─────────────── */
+.register-new-user-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.register-new-user-btn:hover {
+  background: rgba(45, 106, 79, 0.05);
+}
+
+/* ── Empty code box state ──────────────────────────────────── */
+.code-display-box--empty {
+  opacity: 0.6;
+  cursor: default;
+  user-select: none;
+}
+
+.code-display-placeholder {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ── Generate button (primary state before code exists) ────── */
+.btn-regenerate--generate {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+}
+
+/* ── Scroll affordance for tall form on small screens ──────── */
+@media (max-height: 700px) {
+  .register-page {
+    justify-content: flex-start;
+    padding-top: 4rem;
+  }
+}
